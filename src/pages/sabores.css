@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body, html {
+        height: 100%;
+        overflow: hidden;
+        background-color: black;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 60px;
+        z-index: 100;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+      }
+
+      nav .logo img {
+        height: 60px;
+        filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.5));
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 40px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: 0.3s;
+        opacity: 0.8;
+      }
+
+      nav ul li a:hover {
+        opacity: 1;
+        color: #ff8c00;
+      }
+
+      .video-container {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+      }
+
+      video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 5;
+      }
+
+      .hero-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .titulo {
+        font-size: clamp(1.2rem, 4.5vw, 2.8rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        color: white;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+        margin-bottom: 50px;
+        line-height: 1;
+        text-shadow: 0px 0px 10px #ff6e00;
+      }
+
+      .titulo span {
+        color: #ff8c00;
+      }
+
+      .titulo span.neon {
+        text-shadow: 0px 0px 10px #ff00cc;
+        color: #ff00aa;
+      }
+
+      .titulo.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .latas {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 60px;
+        pointer-events: all;
+      }
+
+      /*
+        Estructura de dos capas para evitar el reinicio de animación:
+        - .lata-wrap: maneja translateY y filter (hover via JS class)
+        - .lata (img): maneja únicamente la animación de escala, siempre corriendo
+      */
+      .lata-wrap {
+        display: inline-block;
+        cursor: pointer;
+        position: relative;
+        transform: translateY(0px);
+        filter: none;
+        transition:
+          transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+          filter 0.4s ease;
+      }
+
+      #wrap1.hovered {
+        filter:
+          drop-shadow(0 0 24px rgba(0, 255, 120, 0.9))
+          drop-shadow(0 0 60px rgba(0, 255, 120, 0.5))
+          brightness(1.12);
+      }
+      #wrap2.hovered {
+        filter:
+          drop-shadow(0 0 24px rgba(255, 140, 0, 0.9))
+          drop-shadow(0 0 60px rgba(255, 140, 0, 0.5))
+          brightness(1.12);
+      }
+      #wrap3.hovered {
+        filter:
+          drop-shadow(0 0 24px rgba(180, 0, 255, 0.9))
+          drop-shadow(0 0 60px rgba(180, 0, 255, 0.5))
+          brightness(1.12);
+      }
+
+      /* Animación de escala: siempre corriendo, nunca se reinicia */
+      @keyframes pulso-escala {
+        0%, 100% { transform: scale(1);    }
+        50%       { transform: scale(1.06); }
+      }
+
+      .lata {
+        height: clamp(340px, 55vh, 560px);
+        display: block;
+        opacity: 0;
+        /* entrada desde abajo */
+        transform: translateY(160px) scale(1);
+        transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+
+      .lata.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        animation: pulso-escala 2.4s ease-in-out infinite;
+      }
+
+      #lata1.visible { animation-delay: 0s;   }
+      #lata2.visible { animation-delay: 0.4s; }
+      #lata3.visible { animation-delay: 0.8s; }
