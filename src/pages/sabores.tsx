@@ -17,9 +17,20 @@ export default function Sabores() {
 
   const tituloRef = useRef<HTMLHeadingElement | null>(null);
 
+  const latasRef = useRef<HTMLDivElement | null>(null);
+
   const wrap1Ref = useRef<HTMLDivElement | null>(null);
   const wrap2Ref = useRef<HTMLDivElement | null>(null);
   const wrap3Ref = useRef<HTMLDivElement | null>(null);
+
+  // En pantallas pequeñas las latas se deslizan: se empieza por la del centro
+  useEffect(() => {
+    const latas = latasRef.current;
+
+    if (latas) {
+      latas.scrollLeft = (latas.scrollWidth - latas.clientWidth) / 2;
+    }
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -98,7 +109,7 @@ export default function Sabores() {
           <span className="neon">NEÓN</span>
         </h1>
 
-        <div className="latas">
+        <div className="latas" ref={latasRef}>
           <div className="lata-wrap" id="wrap1" ref={wrap1Ref}>
             <img
               className="lata"
