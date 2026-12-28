@@ -1,0 +1,21 @@
+/* En el móvil el menú original se salía de la pantalla y no se llegaba a Comunidad */
+@media (max-width: 768px) {
+  body nav {
+    padding: 18px 5%;
+  }
+
+  body nav .logo img {
+    height: 42px;
+  }
+
+  body nav ul li {
+    margin-left: clamp(10px, 3.4vw, 28px);
+  }
+
+  body nav ul li a {
+    display: block;
+    padding: 10px 0;
+    font-size: clamp(0.66rem, 3vw, 0.9rem);
+    letter-spacing: 0.5px;
+  }
+}
