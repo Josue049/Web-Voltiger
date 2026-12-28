@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import energyVideo from "../assets/energy.mp4";
 import Nav from "../components/nav";
 import "./home.css";
 
 export default function Home() {
+  const navigate = useNavigate();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
 
@@ -35,7 +37,7 @@ export default function Home() {
               <br />
               <span>AL RAYO</span>
             </h1>
-            <button className="cta-btn">Pruébalo ahora</button>
+            <button className="cta-btn" onClick={() => navigate("/sabores")}>Pruébalo ahora</button>
           </div>
           <div className="right-text">
             <p>
